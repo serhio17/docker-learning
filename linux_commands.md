@@ -77,15 +77,15 @@ vim .env
 docker compose up -d
 ```
 
-## Open phpMyAdmin in the local browser
-
-Just click here [http://localhost:8080](http://localhost:8080)
-
-Username is your **MYSQL_USER** from `.env` file and **MYSQL_PASSWORD** is the password
-
 ## Copy files using curl
 ```
 curl -O https://github.com/serhio17/docker-learning/blob/main/docker-compose.yml
 curl -O https://github.com/serhio17/docker-learning/blob/main/.env.example
 curl -o .env https://github.com/serhio17/docker-learning/blob/main/.env.example
 ```
+
+## Open phpMyAdmin in the local browser
+
+Just click here [http://localhost:8080](http://localhost:8080)
+
+Username is your **MYSQL_USER** from `.env` file and **MYSQL_PASSWORD** is the password
