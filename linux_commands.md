@@ -72,16 +72,18 @@ vim docker-compose.yml
 vim .env
 ```
 
+## Copy files using curl
+```
+curl -O https://raw.githubusercontent.com/serhio17/docker-learning/refs/heads/main/docker-compose.yml
+curl -O https://raw.githubusercontent.com/serhio17/docker-learning/refs/heads/main/.env.example
+cp .env.example .env
+```
+
+**NOTE:** Edit .env file and replace values of all variables
+
 ## Start docker-compose stack
 ```
 docker compose up -d
-```
-
-## Copy files using curl
-```
-curl -O https://github.com/serhio17/docker-learning/blob/main/docker-compose.yml
-curl -O https://github.com/serhio17/docker-learning/blob/main/.env.example
-curl -o .env https://github.com/serhio17/docker-learning/blob/main/.env.example
 ```
 
 ## Open phpMyAdmin in the local browser
