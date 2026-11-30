@@ -76,3 +76,9 @@ vim .env
 ```
 docker compose up -d
 ```
+
+## Open phpMyAdmin in the local browser
+
+Just click here [http://localhost:8080](http://localhost:8080)
+
+Username is your **MYSQL_USER** from `.env` file and **MYSQL_PASSWORD** is the password
