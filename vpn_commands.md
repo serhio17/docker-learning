@@ -189,9 +189,9 @@ apt-cache policy mongodb-mongosh
 sudo rm -f /etc/apt/sources.list.d/mongodb-org-8.0.list
 sudo rm -f /usr/share/keyrings/mongodb-server-8.0.gpg
 
-curl -fsSL https://pgp.mongodb.com/server-9.0.asc \
-  | sudo gpg --dearmor \
-      -o /usr/share/keyrings/mongodb-server-9.0.gpg
+curl -fsSL https://pgp.mongodb.com/server-9.asc \
+  | sudo gpg --dearmor --yes \
+      -o /usr/share/keyrings/mongodb-server-9.gpg
 
 sudo chmod 644 /usr/share/keyrings/mongodb-server-9.0.gpg
 
