@@ -216,3 +216,12 @@ echo "deb [arch=amd64,arm64 signed-by=/usr/share/keyrings/mongodb-server-9.gpg] 
 sudo apt update
 apt-cache policy mongodb-org
 ```
+
+## Fix 5
+```
+uname -r
+cat /proc/version_signature
+uname -v
+mongod --version
+sudo journalctl -u mongod -n 30 --no-pager -l
+```
