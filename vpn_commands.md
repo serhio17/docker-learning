@@ -10,18 +10,18 @@ sudo apt install -y curl ca-certificates gnupg
 
 ## 2. Add the MongoDB repository
 
-Remove
+Remove `mongodb-org.list` if exists
 ```
 sudo rm -f /etc/apt/sources.list.d/mongodb-org.list
 ```
 
+Add new apt source
 ```
 curl -fsSL https://www.mongodb.org/static/pgp/server-8.0.asc \
   | sudo gpg -o /usr/share/keyrings/mongodb-server-8.0.gpg --dearmor --yes
 
 echo "deb [arch=amd64,arm64 signed-by=/usr/share/keyrings/mongodb-server-8.0.gpg] https://repo.mongodb.org/apt/ubuntu resolute/mongodb-org/8.0 multiverse" \
   | sudo tee /etc/apt/sources.list.d/mongodb-org-8.0.list
-
 ```
 
 ## 3. Add OpenVPN repository
@@ -131,4 +131,33 @@ apt-cache policy pritunl
 
 # System clock (incorrect time can break APT metadata validation and TLS)
 timedatectl status
+```
+
+
+## Fixes
+
+Reinstall GPG
+```
+sudo rm -f /usr/share/keyrings/mongodb-server-8.0.gpg
+
+curl -fsSL https://pgp.mongodb.com/server-8.0.asc \
+  | sudo gpg --dearmor -o /usr/share/keyrings/mongodb-server-8.0.gpg
+
+sudo chmod 644 /usr/share/keyrings/mongodb-server-8.0.gpg
+```
+
+Check GPG key
+```
+gpg --show-keys --with-fingerprint /usr/share/keyrings/mongodb-server-8.0.gpg
+```
+
+Check repository
+```
+sudo cat /etc/apt/sources.list.d/mongodb-org-8.0.list
+```
+
+Check updates
+```
+sudo apt clean
+sudo apt update
 ```
