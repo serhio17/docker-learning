@@ -233,25 +233,37 @@ sudo apt update
 sudo apt full-upgrade -y
 ```
 
-Check available Kernel versions
+Check available Kernel versions:
 ```
 apt policy linux-generic linux-image-generic
 ```
 
-Install linux-generic
+Install linux-generic:
 ```
 sudo apt install -y linux-generic
 ```
 
-Reboot Ubuntu
+Reboot Ubuntu:
 ```
 sudo reboot
 ```
 
-Check Kernel version
+Check Kernel version:
 ```
 uname -r
 cat /proc/version_signature
 ```
 
 `7.0.14` is expected version
+
+Start MongoDB:
+```
+sudo systemctl restart mongod
+sudo systemctl status mongod
+```
+
+Run test query:
+```
+mongosh --eval 'db.adminCommand({ ping: 1 })'
+```
+`{ ok: 1 }` is expected output
