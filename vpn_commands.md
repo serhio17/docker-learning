@@ -10,12 +10,18 @@ sudo apt install -y curl ca-certificates gnupg
 
 ## 2. Add the MongoDB repository
 
+Remove
+```
+sudo rm -f /etc/apt/sources.list.d/mongodb-org.list
+```
+
 ```
 curl -fsSL https://www.mongodb.org/static/pgp/server-8.0.asc \
   | sudo gpg -o /usr/share/keyrings/mongodb-server-8.0.gpg --dearmor --yes
 
-echo "deb [signed-by=/usr/share/keyrings/mongodb-server-8.0.gpg] https://repo.mongodb.org/apt/ubuntu noble/mongodb-org/8.0 multiverse" \
-  | sudo tee /etc/apt/sources.list.d/mongodb-org.list
+echo "deb [arch=amd64,arm64 signed-by=/usr/share/keyrings/mongodb-server-8.0.gpg] https://repo.mongodb.org/apt/ubuntu resolute/mongodb-org/8.0 multiverse" \
+  | sudo tee /etc/apt/sources.list.d/mongodb-org-8.0.list
+
 ```
 
 ## 3. Add OpenVPN repository
@@ -90,13 +96,22 @@ Use the generated default administrator credentials to sign in, then immediately
 ```
 sudo ufw allow 22/tcp
 sudo ufw allow 443/tcp
-sudo ufw allow 1194/udp
-sudo ufw status
+sudo ufw allow from 10.199.52.0/22 to any port 8080 proto tcp
+sudo ufw allow from 10.228.68.0/22 to any port 8080 proto tcp
+sudo ufw allow 16759/udp
+udo ufw status numbered
 ```
 
 If UFW is not enabled and you intend to use it, review the rules first, then enable it:
 ```
 sudo ufw enable
+```
+
+## 9. Set SSO cache timeout
+
+```
+sudo pritunl set app.sso_client_cache_timeout 3600
+sudo pritunl set app.sso_cache_timeout 3600
 ```
 
 ## Troubleshooting commands
