@@ -161,3 +161,13 @@ Check updates
 sudo apt clean
 sudo apt update
 ```
+
+## Fix 1
+
+```
+cat /etc/apt/sources.list.d/mongodb-org-8.0.list
+ls -lh /var/lib/apt/lists/*mongodb*
+dpkg --print-architecture
+curl -I https://repo.mongodb.org/apt/ubuntu/dists/resolute/mongodb-org/8.0/InRelease
+apt-cache search mongodb-org
+```
