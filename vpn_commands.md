@@ -182,3 +182,23 @@ apt-cache policy mongodb-org
 apt-cache policy mongodb-org-server
 apt-cache policy mongodb-mongosh
 ```
+
+## Fix 3 - replace MongoDB 8.0 to 9.0
+
+```
+sudo rm -f /etc/apt/sources.list.d/mongodb-org-8.0.list
+sudo rm -f /usr/share/keyrings/mongodb-server-8.0.gpg
+
+curl -fsSL https://pgp.mongodb.com/server-9.0.asc \
+  | sudo gpg --dearmor \
+      -o /usr/share/keyrings/mongodb-server-9.0.gpg
+
+sudo chmod 644 /usr/share/keyrings/mongodb-server-9.0.gpg
+
+echo "deb [arch=amd64,arm64 signed-by=/usr/share/keyrings/mongodb-server-9.0.gpg] https://repo.mongodb.org/apt/ubuntu resolute/mongodb-org/9.0 multiverse" \
+  | sudo tee /etc/apt/sources.list.d/mongodb-org-9.0.list
+
+sudo apt update
+
+apt-cache policy mongodb-org
+```
