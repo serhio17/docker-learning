@@ -189,11 +189,16 @@ apt-cache policy mongodb-mongosh
 sudo rm -f /etc/apt/sources.list.d/mongodb-org-8.0.list
 sudo rm -f /usr/share/keyrings/mongodb-server-8.0.gpg
 
-curl -fsSL https://pgp.mongodb.com/server-9.asc \
-  | sudo gpg --dearmor --yes \
-      -o /usr/share/keyrings/mongodb-server-9.gpg
+curl -fsSL https://pgp.mongodb.com/server-9.asc -o /tmp/mongodb-server-9.asc
 
-sudo chmod 644 /usr/share/keyrings/mongodb-server-9.0.gpg
+gpg --show-keys --with-fingerprint /tmp/mongodb-server-9.asc
+
+sudo gpg --dearmor --yes \
+  -o /usr/share/keyrings/mongodb-server-9.gpg /tmp/mongodb-server-9.asc
+
+sudo chmod 644 /usr/share/keyrings/mongodb-server-9.gpg
+
+gpg --show-keys --with-fingerprint /usr/share/keyrings/mongodb-server-9.gpg
 
 echo "deb [arch=amd64,arm64 signed-by=/usr/share/keyrings/mongodb-server-9.0.gpg] https://repo.mongodb.org/apt/ubuntu resolute/mongodb-org/9.0 multiverse" \
   | sudo tee /etc/apt/sources.list.d/mongodb-org-9.0.list
