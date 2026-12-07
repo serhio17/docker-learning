@@ -171,3 +171,14 @@ dpkg --print-architecture
 curl -I https://repo.mongodb.org/apt/ubuntu/dists/resolute/mongodb-org/8.0/InRelease
 apt-cache search mongodb-org
 ```
+
+## Fix 2
+
+```
+grep -E '^(Package|Version|Architecture):' \
+  /var/lib/apt/lists/*mongodb*Packages | head -100
+
+apt-cache policy mongodb-org
+apt-cache policy mongodb-org-server
+apt-cache policy mongodb-mongosh
+```
