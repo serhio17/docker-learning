@@ -207,3 +207,12 @@ sudo apt update
 
 apt-cache policy mongodb-org
 ```
+
+## Fix 4
+```
+echo "deb [arch=amd64,arm64 signed-by=/usr/share/keyrings/mongodb-server-9.gpg] https://repo.mongodb.org/apt/ubuntu resolute/mongodb-org/9.0 multiverse" \
+  | sudo tee /etc/apt/sources.list.d/mongodb-org-9.0.list
+
+sudo apt update
+apt-cache policy mongodb-org
+```
