@@ -225,3 +225,33 @@ uname -v
 mongod --version
 sudo journalctl -u mongod -n 30 --no-pager -l
 ```
+
+## Fix 6 - Update kernel
+
+```
+sudo apt update
+sudo apt full-upgrade -y
+```
+
+Check available Kernel versions
+```
+apt policy linux-generic linux-image-generic
+```
+
+Install linux-generic
+```
+sudo apt install -y linux-generic
+```
+
+Reboot Ubuntu
+```
+sudo reboot
+```
+
+Check Kernel version
+```
+uname -r
+cat /proc/version_signature
+```
+
+`7.0.14` is expected version
