@@ -94,12 +94,27 @@ Use the generated default administrator credentials to sign in, then immediately
 ## 8. Configure firewall
 
 ```
-sudo ufw allow 22/tcp
+# Allow VPN connection
+sudo ufw allow 16667/udp
+
+# Allow phpMyAdmin connection
+
+sudo ufw allow from 10.18.124.0/22 to any port 8080 proto tcp
+
+# Allow MySQL direct connection
+sudo ufw allow from 10.18.124.0/22 to any port 3306 proto tcp
+
+# Allow https connection
 sudo ufw allow 443/tcp
-sudo ufw allow from 10.199.52.0/22 to any port 8080 proto tcp
-sudo ufw allow from 10.228.68.0/22 to any port 8080 proto tcp
-sudo ufw allow 16759/udp
-udo ufw status numbered
+
+# Check firewall status
+sudo ufw status numbered
+
+# Enable Firewall
+sudo ufw enable
+
+# Disable Firewall (if needed)
+sudo ufw disable
 ```
 
 If UFW is not enabled and you intend to use it, review the rules first, then enable it:
