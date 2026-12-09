@@ -98,7 +98,6 @@ Use the generated default administrator credentials to sign in, then immediately
 sudo ufw allow 16667/udp
 
 # Allow phpMyAdmin connection
-
 sudo ufw allow from 10.18.124.0/22 to any port 8080 proto tcp
 
 # Allow MySQL direct connection
