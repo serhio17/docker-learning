@@ -9,7 +9,7 @@ services:
       MYSQL_USER: ${MYSQL_USER}
       MYSQL_PASSWORD: ${MYSQL_PASSWORD}
     ports:
-      - "3306:3306"
+      - "10.18.124.1:3306:3306"
     volumes:
       - mysql_data:/var/lib/mysql
 
@@ -23,7 +23,7 @@ services:
       PMA_HOST: mysql
       PMA_PORT: 3306
     ports:
-      - "8080:80"
+      - "10.18.124.1:8080:80"
 
 volumes:
   mysql_data:
